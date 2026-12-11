@@ -324,11 +324,15 @@ Since there are many subsystems in the power distribution board, I decided to so
 I have completed soldering the board except for the crystal oscillator since it is too hard to put solder paste on; I will need to redesign that part of the board in the future
 
 #### Voltage Regulator
-Soldered the voltage regulator and its related components onto the board
+Soldered the voltage regulator and its related components onto the board (took a few tries just because I haven't soldered QFN packages before, and they are hard to solder)
 
-I used the AD2's `supply` function to supply a constant voltage from 2.7V to 4.2V, but somehow V_out = 2V_in - (something) instead of 5V, not sure what is wrong. Despite this, since if Vin = 2.7V, V_out = ~5V, I will use that to test the rest of the subsystems.
+I used the wavegen function to simulate the battery discharging from ~4.2V to ~2.5V even though the 2.5V case should never happen with a BMS, but i want to make sure it will cutt off its regulation.
 
-I realized I used a 680uF capacitor instead of a 680nF capacitor, so that might be the issue
+the results showed that it is able to regulate the voltage at 5V across all Vin untill 2.5V, which was expected. This test is successful.
+
+the below image is the input and output waveform, C2 is the input, C1 is the output.
+
+<p align="center"><img width="50%" alt="Voltage Regulator test" src="https://github.com/user-attachments/assets/e7bf9bfa-402f-4601-b4d4-b7930d3e7b80" />
 
 #### Front LED driver
 
